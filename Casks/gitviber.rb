@@ -1,6 +1,6 @@
 cask "gitviber" do
-  version "0.3.9"
-  sha256 "4342da5532fd3f0183a5e0ec3feb04d4902d16c6d0814244724e72fd1bec8627"
+  version "0.4.0"
+  sha256 "92362e2f9edeebf7336d55f87efd136a75bb0ac9987665b5887d639b4c95ec48"
 
   url "https://github.com/itizarsa/gitviber/releases/download/v#{version}/GitViber_#{version}_universal.dmg"
   name "GitViber"
