@@ -35,3 +35,20 @@ flag. It has no in-app updater; update it with:
 Uninstall app:
 
     brew uninstall --cask gitviber
+
+## Nook
+
+Capture, Eisenhower tasks, day planner, and an inbox where coding agents ask
+questions. Universal (Apple silicon and Intel), macOS 15 Sequoia or newer.
+
+    brew trust --cask itizarsa/tap/nook
+    brew install --cask itizarsa/tap/nook
+
+It's ad-hoc signed, not notarized, and the cask clears its quarantine flag. It
+has no in-app updater; update it with:
+
+    brew upgrade --cask itizarsa/tap/nook
+
+Uninstall app:
+
+    brew uninstall --cask nook
