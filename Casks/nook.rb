@@ -4,7 +4,7 @@ cask "nook" do
 
   url "https://github.com/itizarsa/nook/releases/download/v#{version}/Nook-#{version}.zip"
   name "Nook"
-  desc "Capture, Eisenhower tasks, day planner and an inbox for coding agents' questions"
+  desc "Capture, Eisenhower tasks, day planner and notes, with an inbox agents can capture into"
   homepage "https://github.com/itizarsa/nook"
 
   livecheck do
