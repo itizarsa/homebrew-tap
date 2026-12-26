@@ -1,6 +1,6 @@
 cask "t3fleet" do
-  version "0.3.2"
-  sha256 "c35f153aaabd8f3f50f22f0db947863509f9f31f11dce4f56c605be094be177a"
+  version "0.3.4"
+  sha256 "f3840fe7faa1d8b13932cd2ef84cf4cac16be37a32138b6ba2c5f855c1c02ce6"
 
   url "https://github.com/itizarsa/t3fleet/releases/download/v#{version}/t3fleet_#{version}_aarch64.dmg"
   name "t3fleet"
