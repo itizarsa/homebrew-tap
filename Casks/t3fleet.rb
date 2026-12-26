@@ -24,7 +24,12 @@ cask "t3fleet" do
   # Ad-hoc signed, not notarized. Clearing quarantine lets it open without the Gatekeeper prompt.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/t3fleet.app"], must_succeed: false
+    # Running again after an upgrade, as apps with their own updater do.
+    run "/usr/bin/open", args: ["-g", "{{appdir}}/t3fleet.app"], must_succeed: false
   end
+
+  # Quit before an upgrade replaces it; postflight opens the new version.
+  uninstall quit: "dev.t3fleet.app"
 
   zap trash: [
     "~/Library/Application Support/dev.t3fleet.app",
