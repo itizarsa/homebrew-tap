@@ -1,6 +1,6 @@
 cask "claudex" do
-  version "0.2.9"
-  sha256 "27c7060a1337dac4a6eedb40930b86eb2b73dc30dbe0c4b38115a15917e53148"
+  version "0.3.0"
+  sha256 "9b9d7e0beb18d439c0164f1fe8a3d9376f909e219a110dfa7d95a3fb68978eb6"
 
   url "https://github.com/itizarsa/claudex/releases/download/v#{version}/Claudex-#{version}.zip"
   name "Claudex"
