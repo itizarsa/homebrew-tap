@@ -1,6 +1,6 @@
 cask "t3fleet" do
-  version "0.3.2"
-  sha256 "c35f153aaabd8f3f50f22f0db947863509f9f31f11dce4f56c605be094be177a"
+  version "0.3.4"
+  sha256 ""
 
   url "https://github.com/itizarsa/t3fleet/releases/download/v#{version}/t3fleet_#{version}_aarch64.dmg"
   name "t3fleet"
@@ -12,7 +12,7 @@ cask "t3fleet" do
     strategy :github_latest
   end
 
-  # No in-app updater: `brew upgrade` brings new versions.
+  # No in-app updater: `brew upgrade` brings new versions, and the running app restarts into them.
   auto_updates false
   depends_on arch: :arm64
   depends_on macos: :ventura
@@ -24,16 +24,7 @@ cask "t3fleet" do
   # Ad-hoc signed, not notarized. Clearing quarantine lets it open without the Gatekeeper prompt.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/t3fleet.app"], must_succeed: false
-    # Running again after an upgrade, as apps with their own updater do. From launchd, a few
-    # seconds later: brew ends what it starts, and LaunchServices finds no executable at once.
-    run "/bin/launchctl", args: ["submit", "-l", "dev.t3fleet.reopen", "--", "/bin/sh", "-c",
-                                 "sleep 3; /usr/bin/open -g '{{appdir}}/t3fleet.app'; " \
-                                 "/bin/launchctl remove dev.t3fleet.reopen"],
-        must_succeed: false
   end
-
-  # Quit before an upgrade replaces it; postflight opens the new version.
-  uninstall quit: "dev.t3fleet.app"
 
   zap trash: [
     "~/Library/Application Support/dev.t3fleet.app",
