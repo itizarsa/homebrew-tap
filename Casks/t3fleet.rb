@@ -25,6 +25,9 @@ cask "t3fleet" do
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/t3fleet.app"], must_succeed: false
     # Running again after an upgrade, as apps with their own updater do.
+    # Registered first: opened straight after the move, LaunchServices finds no executable.
+    run "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister",
+        args: ["-f", "{{appdir}}/t3fleet.app"], must_succeed: false
     run "/usr/bin/open", args: ["-g", "{{appdir}}/t3fleet.app"], must_succeed: false
   end
 
