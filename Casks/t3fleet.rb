@@ -24,9 +24,11 @@ cask "t3fleet" do
   # Ad-hoc signed, not notarized. Clearing quarantine lets it open without the Gatekeeper prompt.
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/t3fleet.app"], must_succeed: false
-    # Running again after an upgrade, as apps with their own updater do. Detached and a few
-    # seconds later: opened straight after the move, LaunchServices finds no executable.
-    run "/bin/sh", args: ["-c", "(sleep 3; /usr/bin/open -g '{{appdir}}/t3fleet.app') >/dev/null 2>&1 &"],
+    # Running again after an upgrade, as apps with their own updater do. From launchd, a few
+    # seconds later: brew ends what it starts, and LaunchServices finds no executable at once.
+    run "/bin/launchctl", args: ["submit", "-l", "dev.t3fleet.reopen", "--", "/bin/sh", "-c",
+                                 "sleep 3; /usr/bin/open -g '{{appdir}}/t3fleet.app'; " \
+                                 "/bin/launchctl remove dev.t3fleet.reopen"],
         must_succeed: false
   end
 
