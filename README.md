@@ -52,3 +52,15 @@ has no in-app updater; update it with:
 Uninstall app:
 
     brew uninstall --cask nook
+
+## t3fleet
+
+Menu bar app for remote T3 Code machines. Apple silicon, macOS 13 Ventura or newer.
+
+    brew trust --cask itizarsa/tap/t3fleet
+    brew install --cask itizarsa/tap/t3fleet
+
+Ad-hoc signed, not notarized; the cask clears its quarantine flag. It also links the
+`t3fleet` command line. No in-app updater; update it with:
+
+    brew upgrade --cask itizarsa/tap/t3fleet
