@@ -1,6 +1,6 @@
 cask "nook" do
-  version "0.2.10"
-  sha256 "ff8ed91ea1c37ecefab23e69de7adf370c394472763afb0f682daaa11e738793"
+  version "0.2.11"
+  sha256 "dfcaba1b766673d7309fc12cf9879c652de1973e1ce4c35888bca2c7cc08c928"
 
   url "https://github.com/itizarsa/nook/releases/download/v#{version}/Nook-#{version}.zip"
   name "Nook"
