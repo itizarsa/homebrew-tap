@@ -1,6 +1,6 @@
 cask "nook" do
-  version "0.2.12"
-  sha256 "754d22c7db87613921cbebb8efe6d4afa972d4c1620d0da2aed6bd3b5b7fe6e5"
+  version "0.3.0"
+  sha256 "96cf4192b405205bac29e7f9c58b247b347f24f23a54093bb75c13ff7eaa6fb3"
 
   url "https://github.com/itizarsa/nook/releases/download/v#{version}/Nook-#{version}.zip"
   name "Nook"
@@ -12,7 +12,7 @@ cask "nook" do
     strategy :github_latest
   end
 
-  depends_on macos: :sequoia
+  depends_on macos: :golden_gate
 
   app "Nook.app"
 
